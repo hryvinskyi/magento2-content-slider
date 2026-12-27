@@ -1,0 +1,53 @@
+{
+    "name": "hryvinskyi/magento2-content-slider",
+    "description": "The engine of the content slider for Magento 2: keeps sliders with their items, texts for each store view and settings, checks and cleans what is saved, and holds the settings and the rights of the family. It draws nothing.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "ext-curl": "*",
+        "ext-dom": "*",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-libxml": "*",
+        "ext-mbstring": "*",
+        "ext-zlib": "*",
+        "hryvinskyi/magento2-carousel": "^1.0",
+        "hryvinskyi/magento2-clock": "^1.0",
+        "hryvinskyi/magento2-content-provider": "^1.0",
+        "hryvinskyi/magento2-content-slider-api": "^1.0",
+        "hryvinskyi/magento2-ui-form-elements": "^1.5",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*",
+        "magento/module-config": "*",
+        "magento/module-cron": "*",
+        "magento/module-customer": "*",
+        "magento/module-store": "*",
+        "magento/module-url-rewrite": "*",
+        "psr/log": "^1.1 || ^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "magento/module-page-cache": "*"
+    },
+    "suggest": {
+        "hryvinskyi/magento2-content-slider-admin-ui": "The admin side: the list of sliders, the editor with its live preview and the settings",
+        "hryvinskyi/magento2-content-slider-frontend": "The storefront side: the slider's markup, styles, script and widget"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\ContentSlider\\": ""
+        }
+    }
+}

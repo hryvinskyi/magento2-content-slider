@@ -1,0 +1,280 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\SliderInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\Slider"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\SliderItemInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\SliderItem"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\StoreTextInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\StoreText"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\PeriodInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\Period"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\KeptSettingsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\KeptSettings"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\KeptSourceInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\KeptSource"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\OwnFieldInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\OwnField"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\OwnValueInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\OwnValue"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ItemLinkInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\ItemLink"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ItemPictureInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\ItemPicture"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ItemVideoInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\ItemVideo"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ItemLookInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\ItemLook"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\PlaceOrderInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\PlaceOrder"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ChangeInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\Change"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ProblemInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\Problem"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\PictureUseInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\PictureUse"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\FolderUseInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\FolderUse"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Data\SliderFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\SliderFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Data\SliderItemFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\SliderItemFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Data\SliderPartsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\SliderPartsAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Data\UseFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\UseFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\ProblemFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Data\ProblemFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderDocumentInterface"
+                type="Hryvinskyi\ContentSlider\Model\Document\SliderDocument"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderRepositoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\SliderRepository"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderSavesInterface"
+                type="Hryvinskyi\ContentSlider\Model\SliderSaves"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Store\SaveEndStoreInterface"
+                type="Hryvinskyi\ContentSlider\Model\Store\SaveEndTable"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderListInterface"
+                type="Hryvinskyi\ContentSlider\Model\SliderList"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderActionsInterface"
+                type="Hryvinskyi\ContentSlider\Model\SliderActions"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderPicturesInterface"
+                type="Hryvinskyi\ContentSlider\Model\SliderPictures"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderCodesInterface"
+                type="Hryvinskyi\ContentSlider\Model\SliderCodes"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderRuleInterface"
+                type="Hryvinskyi\ContentSlider\Model\Rule\SliderRules"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\AddressRuleInterface"
+                type="Hryvinskyi\ContentSlider\Model\Address\AddressRule"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\TextCleanerInterface"
+                type="Hryvinskyi\ContentSlider\Model\Text\TextCleaner"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Config\GeneralInterface"
+                type="Hryvinskyi\ContentSlider\Model\Config\General"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Config\MovementInterface"
+                type="Hryvinskyi\ContentSlider\Model\Config\Movement"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Config\ScreensInterface"
+                type="Hryvinskyi\ContentSlider\Model\Config\Screens"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Config\PicturesInterface"
+                type="Hryvinskyi\ContentSlider\Model\Config\Pictures"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Config\VideoInterface"
+                type="Hryvinskyi\ContentSlider\Model\Config\Video"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Store\SliderStoreInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\CleaningSliderStore"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Store\PlaceStoreInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\CleaningPlaceStore"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Store\AllOrNothingInterface"
+                type="Hryvinskyi\ContentSlider\Model\Store\Database"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderSourceInterface"
+                type="Hryvinskyi\ContentSlider\Model\Source\SliderSource"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\SourceAnswerInterface"
+                type="Hryvinskyi\ContentSlider\Model\Source\SourceAnswer"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Source\SourceAnswerFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Source\SourceAnswerFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Text\MarkupRightInterface"
+                type="Hryvinskyi\ContentSlider\Model\Text\RoleMarkupRight"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Save\MomentWordsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Save\ShopMomentWords"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\LinkedTargetInterface"
+                type="Hryvinskyi\ContentSlider\Model\Link\LinkedTarget"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\CheckResultInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\CheckResult"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\CheckSubjectInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\CheckSubject"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\DisplayTypePoolInterface"
+                type="Hryvinskyi\ContentSlider\Model\Type\DisplayTypePool"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Theme\ThemeConnectionsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Theme\ThemeConnections"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\TypeSettingsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Type\TypeSettings"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\LinkTargetsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Link\LinkTargets"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\LinkedTargetFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Link\LinkedTargetFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderChecksInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\SliderChecks"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\CheckResultFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\CheckResultFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\PictureFactsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\NoPictureFacts"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderCutsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Picture\NoCuts"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Link\ShopAddressInterface"
+                type="Hryvinskyi\ContentSlider\Model\Link\ShopAddress"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Check\SubjectFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\SubjectFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Check\DayWordsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Check\ShopDayWords"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Engine\FileWeightInterface"
+                type="Hryvinskyi\ContentSlider\Model\Engine\ModuleFileWeight"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Outside\AskedAddressesInterface"
+                type="Hryvinskyi\ContentSlider\Model\Outside\AskedAddressesFlag"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Outside\HostResolverInterface"
+                type="Hryvinskyi\ContentSlider\Model\Outside\DnsResolver"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Outside\HeadReaderInterface"
+                type="Hryvinskyi\ContentSlider\Model\Outside\CurlHeadReader"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Outside\StopwatchInterface"
+                type="Hryvinskyi\ContentSlider\Model\Outside\SystemStopwatch"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\ChoiceInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\Choice"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\StandingInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\Standing"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\PageUseInterface"
+                type="Hryvinskyi\ContentSlider\Model\Usage\PageUse"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\PlacedInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\Placed"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\SliderRowInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\SliderRow"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\PlaceAfterInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\PlaceAfter"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Data\SliderLeavingInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\SliderLeaving"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\PlacePoolInterface"
+                type="Hryvinskyi\ContentSlider\Model\Place\PlacePool"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderChoiceInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\SliderChoice"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\ShownItemsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\ShownItems"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\PlaceStandingsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\PlaceStandings"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderTagsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\SliderTags"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\ChangeWatchInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\ChangeWatch"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderUsesInterface"
+                type="Hryvinskyi\ContentSlider\Model\Usage\UseTable"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderRowsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\SliderRows"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\SliderLookInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\SliderLook"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Showing\ShowingFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\ShowingFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\VisitorsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Showing\ShopVisitors"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Overview\OverviewFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Overview\OverviewFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Usage\PageUseFactoryInterface"
+                type="Hryvinskyi\ContentSlider\Model\Usage\PageUseFactoryAdapter"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Usage\CmsTextsInterface"
+                type="Hryvinskyi\ContentSlider\Model\Usage\CmsTexts"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Usage\UseStoreInterface"
+                type="Hryvinskyi\ContentSlider\Model\Usage\UseTable"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\Preview\SliderPreviewProviderInterface"
+                type="Hryvinskyi\ContentSlider\Model\Preview\SliderPreviewProvider"/>
+    <preference for="Hryvinskyi\ContentSliderApi\Api\TagCleanerInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\TagCleaner"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Cache\ChangeStoreInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\ChangeTable"/>
+    <preference for="Hryvinskyi\ContentSlider\Model\Cache\AfterCommitInterface"
+                type="Hryvinskyi\ContentSlider\Model\Cache\CommitCallbacks"/>
+    <!-- Whoever writes a slider or an order writes through these, so the pages with it are built again -->
+    <type name="Hryvinskyi\ContentSlider\Model\Cache\CleaningSliderStore">
+        <arguments>
+            <argument name="sliders" xsi:type="object">Hryvinskyi\ContentSlider\Model\Store\SliderTable</argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\ContentSlider\Model\Cache\CleaningPlaceStore">
+        <arguments>
+            <argument name="places" xsi:type="object">Hryvinskyi\ContentSlider\Model\Store\PlaceTable</argument>
+        </arguments>
+    </type>
+    <!-- The places a slider can stand in: none by itself, a module that prints places adds them as items,
+         by their code, in its global di.xml -->
+    <type name="Hryvinskyi\ContentSlider\Model\Place\PlacePool">
+        <arguments>
+            <argument name="places" xsi:type="array"/>
+        </arguments>
+    </type>
+    <!-- What has to be so for a slider to be saved; a module adds its rules as items, in its global di.xml -->
+    <type name="Hryvinskyi\ContentSlider\Model\Rule\SliderRules">
+        <arguments>
+            <argument name="rules" xsi:type="array">
+                <item name="name" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\NameRule</item>
+                <item name="period" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\PeriodRule</item>
+                <item name="own_fields" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\OwnFieldsRule</item>
+                <item name="own_items" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\OwnItemsRule</item>
+                <item name="source_settings" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\SourceSettingsRule</item>
+                <item name="type_settings" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\TypeSettingsRule</item>
+                <item name="css_class" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\CssClassRule</item>
+                <item name="css" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\CssRule</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\ContentSlider\Model\Rule\OwnItemsRule">
+        <arguments>
+            <argument name="rules" xsi:type="array">
+                <item name="title" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\Item\TitleRule</item>
+                <item name="link" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\Item\LinkRule</item>
+                <item name="period" xsi:type="object">Hryvinskyi\ContentSlider\Model\Rule\Item\PeriodRule</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- The ways to show items; a module adds its types as items, in its global di.xml -->
+    <type name="Hryvinskyi\ContentSlider\Model\Type\DisplayTypePool">
+        <arguments>
+            <argument name="types" xsi:type="array">
+                <item name="slideshow" xsi:type="object">Hryvinskyi\ContentSlider\Model\Type\SlideshowType</item>
+                <item name="slider" xsi:type="object">Hryvinskyi\ContentSlider\Model\Type\SliderType</item>
+                <item name="slideset" xsi:type="object">Hryvinskyi\ContentSlider\Model\Type\SlidesetType</item>
+                <item name="panel" xsi:type="object">Hryvinskyi\ContentSlider\Model\Type\PanelType</item>
+                <item name="gridslider" xsi:type="object">Hryvinskyi\ContentSlider\Model\Type\GridSliderType</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- What an item can lead to, in the order a person chooses from; a module adds its kinds
+         as items, in its global di.xml -->
+    <type name="Hryvinskyi\ContentSlider\Model\Link\LinkTargets">
+        <arguments>
+            <argument name="kinds" xsi:type="array">
+                <item name="category" xsi:type="object">Hryvinskyi\ContentSlider\Model\Link\CategoryTarget</item>
+                <item name="product" xsi:type="object">Hryvinskyi\ContentSlider\Model\Link\ProductTarget</item>
+                <item name="cms_page" xsi:type="object">Hryvinskyi\ContentSlider\Model\Link\PageTarget</item>
+                <item name="address" xsi:type="object">Hryvinskyi\ContentSlider\Model\Link\AddressTarget</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- What a person who edits a slider is told about it, in this order; a module adds its checks as items -->
+    <type name="Hryvinskyi\ContentSlider\Model\Check\SliderChecks">
+        <arguments>
+            <argument name="checks" xsi:type="array">
+                <item name="contrast" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\ContrastCheck</item>
+                <item name="small_picture" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\SmallPictureCheck</item>
+                <item name="picture_text" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\PictureTextCheck</item>
+                <item name="links" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\LinksCheck</item>
+                <item name="waiting" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\WaitingItemCheck</item>
+                <item name="priced" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\PricedItemsCheck</item>
+                <item name="left_out" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\LeftOutCheck</item>
+                <item name="files" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\FilePicturesCheck</item>
+                <item name="rated" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\RatedItemsCheck</item>
+                <item name="autoplay" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\AutoplayCheck</item>
+                <item name="first_load" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\FirstLoadCheck</item>
+                <item name="engine" xsi:type="object">Hryvinskyi\ContentSlider\Model\Check\EngineWeightCheck</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

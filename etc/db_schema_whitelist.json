@@ -1,0 +1,193 @@
+{
+    "hryvinskyi_content_slider": {
+        "column": {
+            "slider_id": true,
+            "revision": true,
+            "name": true,
+            "code": true,
+            "is_on": true,
+            "starts_on": true,
+            "ends_on": true,
+            "is_for_all_stores": true,
+            "is_for_all_groups": true,
+            "heading": true,
+            "screen_reader_name": true,
+            "source_code": true,
+            "sources": true,
+            "type_code": true,
+            "types": true,
+            "own_fields": true,
+            "css_class": true,
+            "css": true,
+            "changed_at": true,
+            "changed_by": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_CONTENT_SLIDER_CODE": true
+        }
+    },
+    "hryvinskyi_content_slider_text": {
+        "column": {
+            "slider_id": true,
+            "store_id": true,
+            "field": true,
+            "value": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_TEXT_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_16850B8D14161A075559E2B0DC391CB1": true,
+            "HRYVINSKYI_CONTENT_SLIDER_TEXT_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "hryvinskyi_content_slider_store": {
+        "column": {
+            "slider_id": true,
+            "store_id": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_STORE_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_A5EA34FB4FE5AF5E9AB807E783782D86": true,
+            "HRYVINSKYI_CONTENT_SLIDER_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "hryvinskyi_content_slider_group": {
+        "column": {
+            "slider_id": true,
+            "customer_group_id": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_GROUP_CUSTOMER_GROUP_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_15715B2F2712B999516B022368563317": true,
+            "FK_BD0F6DE8566A31C2FF8F60FC4A1B00A8": true
+        }
+    },
+    "hryvinskyi_content_slider_item": {
+        "column": {
+            "item_id": true,
+            "slider_id": true,
+            "sort_order": true,
+            "is_shown": true,
+            "title": true,
+            "text": true,
+            "badge": true,
+            "button": true,
+            "link_kind": true,
+            "link_target": true,
+            "opens_new_tab": true,
+            "tags": true,
+            "picture_path": true,
+            "picture_x": true,
+            "picture_y": true,
+            "picture_shows": true,
+            "picture_tablet_path": true,
+            "picture_phone_path": true,
+            "more_pictures": true,
+            "video_address": true,
+            "video_plays_by_itself": true,
+            "video_still_path": true,
+            "look_position": true,
+            "look_text_colour": true,
+            "look_shade": true,
+            "look_shade_strength": true,
+            "starts_on": true,
+            "ends_on": true,
+            "own_values": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_ITEM_SLIDER_ID_SORT_ORDER": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_DC4E0004D0D50EB61D30461BB9B1A663": true
+        }
+    },
+    "hryvinskyi_content_slider_item_text": {
+        "column": {
+            "item_id": true,
+            "store_id": true,
+            "field": true,
+            "value": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_ITEM_TEXT_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_3F774DBBD9A8C73D54756CAA2E66291C": true,
+            "HRYVINSKYI_CONTENT_SLIDER_ITEM_TEXT_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "hryvinskyi_content_slider_place": {
+        "column": {
+            "place": true,
+            "slider_id": true,
+            "sort_order": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_PLACE_SLIDER_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_CA4AC0FB65A69E0867F631BE2BDE2CD7": true
+        }
+    },
+    "hryvinskyi_content_slider_place_change": {
+        "column": {
+            "place": true,
+            "changed_at": true,
+            "changed_by": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_content_slider_change": {
+        "column": {
+            "tag": true,
+            "moment": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_CHANGE_MOMENT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_content_slider_use": {
+        "column": {
+            "kind": true,
+            "entity_id": true,
+            "slider_code": true,
+            "title": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_USE_SLIDER_CODE": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "hryvinskyi_content_slider_save": {
+        "column": {
+            "request_id": true,
+            "slider_id": true,
+            "moment": true
+        },
+        "index": {
+            "HRYVINSKYI_CONTENT_SLIDER_SAVE_MOMENT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <hryvinskyi_content_slider>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <movement>
+                <engine>builtin</engine>
+            </movement>
+            <screens>
+                <tablet>768</tablet>
+                <desktop>1200</desktop>
+            </screens>
+            <pictures>
+                <formats>avif</formats>
+                <avif_quality>55</avif_quality>
+                <webp_quality>80</webp_quality>
+                <unsaved>background</unsaved>
+            </pictures>
+            <video>
+                <ask/>
+                <no_cookie>1</no_cookie>
+                <youtube_key/>
+            </video>
+        </hryvinskyi_content_slider>
+    </default>
+</config>

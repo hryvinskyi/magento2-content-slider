@@ -1,0 +1,43 @@
+parameters:
+    level: 10
+    phpVersion: 80100
+    paths:
+        - .
+    excludePaths:
+        - vendor (?)
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php
+        - ../../../../dev/tests/integration/framework/autoload.php
+    scanFiles:
+        - Test/phpstan/generated/SliderInterfaceFactory.stub
+        - Test/phpstan/generated/SliderItemInterfaceFactory.stub
+        - Test/phpstan/generated/StoreTextInterfaceFactory.stub
+        - Test/phpstan/generated/PeriodInterfaceFactory.stub
+        - Test/phpstan/generated/KeptSettingsInterfaceFactory.stub
+        - Test/phpstan/generated/KeptSourceInterfaceFactory.stub
+        - Test/phpstan/generated/OwnFieldInterfaceFactory.stub
+        - Test/phpstan/generated/OwnValueInterfaceFactory.stub
+        - Test/phpstan/generated/ItemLinkInterfaceFactory.stub
+        - Test/phpstan/generated/ItemPictureInterfaceFactory.stub
+        - Test/phpstan/generated/ItemVideoInterfaceFactory.stub
+        - Test/phpstan/generated/ItemLookInterfaceFactory.stub
+        - Test/phpstan/generated/PlaceOrderInterfaceFactory.stub
+        - Test/phpstan/generated/ChangeInterfaceFactory.stub
+        - Test/phpstan/generated/ProblemInterfaceFactory.stub
+        - Test/phpstan/generated/PictureUseInterfaceFactory.stub
+        - Test/phpstan/generated/FolderUseInterfaceFactory.stub
+        - Test/phpstan/generated/LinkedTargetInterfaceFactory.stub
+        - Test/phpstan/generated/CheckResultInterfaceFactory.stub
+        - Test/phpstan/generated/CheckSubjectInterfaceFactory.stub
+        - Test/phpstan/generated/ChoiceInterfaceFactory.stub
+        - Test/phpstan/generated/StandingInterfaceFactory.stub
+        - Test/phpstan/generated/PlacedInterfaceFactory.stub
+        - Test/phpstan/generated/SliderRowInterfaceFactory.stub
+        - Test/phpstan/generated/PlaceAfterInterfaceFactory.stub
+        - Test/phpstan/generated/SliderLeavingInterfaceFactory.stub
+        - Test/phpstan/generated/PageUseInterfaceFactory.stub
+        - Test/phpstan/generated/SourceAnswerInterfaceFactory.stub
+        - Test/phpstan/generated/PageCollectionFactory.stub
+    scanDirectories:
+        - ../../../../generated/code
+        - ../../../../dev/tests/integration/framework

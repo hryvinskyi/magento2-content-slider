@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="hryvinskyi_content_slider_addresses">
+        <job name="hryvinskyi_content_slider_outside_addresses"
+             instance="Hryvinskyi\ContentSlider\Model\Outside\NightlyLook" method="run">
+            <schedule>10 2 * * *</schedule>
+        </job>
+    </group>
+    <group id="hryvinskyi_content_slider">
+        <job name="hryvinskyi_content_slider_changes" instance="Hryvinskyi\ContentSlider\Model\Cache\Tick" method="run">
+            <schedule>* * * * *</schedule>
+        </job>
+    </group>
+    <group id="default">
+        <job name="hryvinskyi_content_slider_uses" instance="Hryvinskyi\ContentSlider\Model\Usage\UseIndex" method="rebuild">
+            <schedule>40 2 * * *</schedule>
+        </job>
+        <job name="hryvinskyi_content_slider_past_saves" instance="Hryvinskyi\ContentSlider\Model\Save\PastSaves"
+             method="run">
+            <schedule>50 2 * * *</schedule>
+        </job>
+    </group>
+</config>

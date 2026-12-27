@@ -1,0 +1,320 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hryvinskyi_content_slider" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_general_ci" comment="Sliders">
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="true" nullable="false"
+                comment="Slider ID"/>
+        <column xsi:type="int" name="revision" unsigned="true" identity="false" nullable="false"
+                comment="Grows with every save"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false"
+                comment="Name of the slider"/>
+        <column xsi:type="varchar" name="code" length="64" nullable="false"
+                comment="Code that names the slider for good"/>
+        <column xsi:type="boolean" name="is_on" nullable="false"
+                comment="Whether the slider is on"/>
+        <column xsi:type="date" name="starts_on" nullable="true"
+                comment="First day"/>
+        <column xsi:type="date" name="ends_on" nullable="true"
+                comment="Last day"/>
+        <column xsi:type="boolean" name="is_for_all_stores" nullable="false"
+                comment="Whether every store view shows it"/>
+        <column xsi:type="boolean" name="is_for_all_groups" nullable="false"
+                comment="Whether every customer group sees it"/>
+        <column xsi:type="mediumtext" name="heading" nullable="false"
+                comment="Heading above the slider, shared"/>
+        <column xsi:type="mediumtext" name="screen_reader_name" nullable="false"
+                comment="Name for screen readers, shared"/>
+        <column xsi:type="varchar" name="source_code" length="255" nullable="false"
+                comment="Source the items come from"/>
+        <column xsi:type="mediumtext" name="sources" nullable="false"
+                comment="Settings and mapping of every source it had, JSON"/>
+        <column xsi:type="varchar" name="type_code" length="255" nullable="false"
+                comment="Type that shows it"/>
+        <column xsi:type="mediumtext" name="types" nullable="false"
+                comment="Settings of every type it had, JSON"/>
+        <column xsi:type="mediumtext" name="own_fields" nullable="false"
+                comment="Fields the slider adds to its items, JSON"/>
+        <column xsi:type="mediumtext" name="css_class" nullable="false"
+                comment="CSS classes"/>
+        <column xsi:type="mediumtext" name="css" nullable="false"
+                comment="CSS of the slider"/>
+        <column xsi:type="datetime" name="changed_at" nullable="false"
+                comment="Moment of the last change, UTC"/>
+        <column xsi:type="varchar" name="changed_by" length="255" nullable="false"
+                comment="Who made the last change"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="slider_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="HRYVINSKYI_CONTENT_SLIDER_CODE">
+            <column name="code"/>
+        </constraint>
+    </table>
+
+    <table name="hryvinskyi_content_slider_text" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_general_ci" comment="Texts of the sliders that store views have of their own">
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="false" nullable="false"
+                comment="Slider the text belongs to"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false"
+                comment="Store view the text is of"/>
+        <column xsi:type="varchar" name="field" length="32" nullable="false"
+                comment="Which text it is"/>
+        <column xsi:type="mediumtext" name="value" nullable="false"
+                comment="The text, also an empty one"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="slider_id"/>
+            <column name="store_id"/>
+            <column name="field"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_16850B8D14161A075559E2B0DC391CB1"
+                    table="hryvinskyi_content_slider_text" column="slider_id"
+                    referenceTable="hryvinskyi_content_slider" referenceColumn="slider_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_CONTENT_SLIDER_TEXT_STORE_ID_STORE_STORE_ID"
+                    table="hryvinskyi_content_slider_text" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_TEXT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_store" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_general_ci" comment="Store views that show a slider">
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="false" nullable="false"
+                comment="Slider"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false"
+                comment="Store view that shows it"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="slider_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_A5EA34FB4FE5AF5E9AB807E783782D86"
+                    table="hryvinskyi_content_slider_store" column="slider_id"
+                    referenceTable="hryvinskyi_content_slider" referenceColumn="slider_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_CONTENT_SLIDER_STORE_STORE_ID_STORE_STORE_ID"
+                    table="hryvinskyi_content_slider_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_group" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_general_ci" comment="Customer groups that see a slider">
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="false" nullable="false"
+                comment="Slider"/>
+        <column xsi:type="int" name="customer_group_id" unsigned="true" identity="false" nullable="false"
+                comment="Customer group that sees it"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="slider_id"/>
+            <column name="customer_group_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_15715B2F2712B999516B022368563317"
+                    table="hryvinskyi_content_slider_group" column="slider_id"
+                    referenceTable="hryvinskyi_content_slider" referenceColumn="slider_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FK_BD0F6DE8566A31C2FF8F60FC4A1B00A8"
+                    table="hryvinskyi_content_slider_group" column="customer_group_id"
+                    referenceTable="customer_group" referenceColumn="customer_group_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_GROUP_CUSTOMER_GROUP_ID" indexType="btree">
+            <column name="customer_group_id"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_item" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_general_ci" comment="Items of the sliders">
+        <column xsi:type="int" name="item_id" unsigned="true" identity="true" nullable="false"
+                comment="Item ID"/>
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="false" nullable="false"
+                comment="Slider the item belongs to"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" identity="false" nullable="false"
+                comment="Rank among the items of the slider"/>
+        <column xsi:type="boolean" name="is_shown" nullable="false"
+                comment="Whether the item is shown"/>
+        <column xsi:type="mediumtext" name="title" nullable="false"
+                comment="Title, shared"/>
+        <column xsi:type="mediumtext" name="text" nullable="false"
+                comment="Text, shared"/>
+        <column xsi:type="mediumtext" name="badge" nullable="false"
+                comment="Badge, shared"/>
+        <column xsi:type="mediumtext" name="button" nullable="false"
+                comment="Words on the button, shared"/>
+        <column xsi:type="varchar" name="link_kind" length="255" nullable="true"
+                comment="Kind of the link"/>
+        <column xsi:type="mediumtext" name="link_target" nullable="true"
+                comment="Where the link leads"/>
+        <column xsi:type="boolean" name="opens_new_tab" nullable="false"
+                comment="Whether the link opens a new tab"/>
+        <column xsi:type="mediumtext" name="tags" nullable="false"
+                comment="Tags, JSON"/>
+        <column xsi:type="mediumtext" name="picture_path" nullable="true"
+                comment="Picture, from the media directory"/>
+        <column xsi:type="smallint" name="picture_x" unsigned="true" identity="false" nullable="true"
+                comment="What matters in the picture, percent from the left"/>
+        <column xsi:type="smallint" name="picture_y" unsigned="true" identity="false" nullable="true"
+                comment="What matters in the picture, percent from the top"/>
+        <column xsi:type="mediumtext" name="picture_shows" nullable="true"
+                comment="What the picture shows"/>
+        <column xsi:type="mediumtext" name="picture_tablet_path" nullable="true"
+                comment="Another picture for a tablet"/>
+        <column xsi:type="mediumtext" name="picture_phone_path" nullable="true"
+                comment="Another picture for a phone"/>
+        <column xsi:type="mediumtext" name="more_pictures" nullable="false"
+                comment="More pictures, JSON"/>
+        <column xsi:type="mediumtext" name="video_address" nullable="true"
+                comment="Address or file of the video"/>
+        <column xsi:type="boolean" name="video_plays_by_itself" nullable="true"
+                comment="Whether the video plays by itself"/>
+        <column xsi:type="mediumtext" name="video_still_path" nullable="true"
+                comment="Picture before the video plays"/>
+        <column xsi:type="varchar" name="look_position" length="32" nullable="true"
+                comment="Where the words stand; empty follows the slider"/>
+        <column xsi:type="varchar" name="look_text_colour" length="32" nullable="true"
+                comment="Colour of the words; empty follows the slider"/>
+        <column xsi:type="varchar" name="look_shade" length="32" nullable="true"
+                comment="Shade behind the words; empty follows the slider"/>
+        <column xsi:type="smallint" name="look_shade_strength" unsigned="true" identity="false" nullable="true"
+                comment="Strength of the shade, percent; empty follows the slider"/>
+        <column xsi:type="date" name="starts_on" nullable="true"
+                comment="First day"/>
+        <column xsi:type="date" name="ends_on" nullable="true"
+                comment="Last day"/>
+        <column xsi:type="mediumtext" name="own_values" nullable="false"
+                comment="Values of the fields the slider adds, JSON"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="item_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_DC4E0004D0D50EB61D30461BB9B1A663"
+                    table="hryvinskyi_content_slider_item" column="slider_id"
+                    referenceTable="hryvinskyi_content_slider" referenceColumn="slider_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_ITEM_SLIDER_ID_SORT_ORDER" indexType="btree">
+            <column name="slider_id"/>
+            <column name="sort_order"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_item_text" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_general_ci" comment="Texts of the items that store views have of their own">
+        <column xsi:type="int" name="item_id" unsigned="true" identity="false" nullable="false"
+                comment="Item the text belongs to"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false"
+                comment="Store view the text is of"/>
+        <column xsi:type="varchar" name="field" length="32" nullable="false"
+                comment="Which text it is"/>
+        <column xsi:type="mediumtext" name="value" nullable="false"
+                comment="The text, also an empty one"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="item_id"/>
+            <column name="store_id"/>
+            <column name="field"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_3F774DBBD9A8C73D54756CAA2E66291C"
+                    table="hryvinskyi_content_slider_item_text" column="item_id"
+                    referenceTable="hryvinskyi_content_slider_item" referenceColumn="item_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="HRYVINSKYI_CONTENT_SLIDER_ITEM_TEXT_STORE_ID_STORE_STORE_ID"
+                    table="hryvinskyi_content_slider_item_text" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_ITEM_TEXT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_place" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_bin" comment="Sliders in the places of the shop">
+        <column xsi:type="varchar" name="place" length="255" nullable="false"
+                comment="Code of the place"/>
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="false" nullable="false"
+                comment="Slider that stands there"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" identity="false" nullable="false"
+                comment="Rank among the sliders of the place"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="place"/>
+            <column name="slider_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_CA4AC0FB65A69E0867F631BE2BDE2CD7"
+                    table="hryvinskyi_content_slider_place" column="slider_id"
+                    referenceTable="hryvinskyi_content_slider" referenceColumn="slider_id" onDelete="CASCADE"/>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_PLACE_SLIDER_ID" indexType="btree">
+            <column name="slider_id"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_place_change" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_bin" comment="Who changed the order of a place last">
+        <column xsi:type="varchar" name="place" length="255" nullable="false"
+                comment="Code of the place"/>
+        <column xsi:type="datetime" name="changed_at" nullable="true"
+                comment="Moment of the last change, UTC"/>
+        <column xsi:type="varchar" name="changed_by" length="255" nullable="true"
+                comment="Who made the last change"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="place"/>
+        </constraint>
+    </table>
+
+    <table name="hryvinskyi_content_slider_change" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_bin" comment="Cache tags to clean at a moment">
+        <column xsi:type="varchar" name="tag" length="300" nullable="false"
+                comment="Tag of a slider, a place or what a source of items is made of"/>
+        <column xsi:type="bigint" name="moment" unsigned="true" identity="false" nullable="false"
+                comment="When it is cleaned, in seconds of Unix time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tag"/>
+            <column name="moment"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_CHANGE_MOMENT" indexType="btree">
+            <column name="moment"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_save" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_bin" comment="Sliders saved under the ids of requests">
+        <column xsi:type="varchar" name="request_id" length="64" nullable="false" comment="Id of the request"/>
+        <column xsi:type="int" name="slider_id" unsigned="true" identity="false" nullable="true"
+                comment="Slider that was saved, written when the save ends"/>
+        <column xsi:type="bigint" name="moment" unsigned="true" identity="false" nullable="false"
+                comment="When it was saved, in seconds of Unix time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="request_id"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_SAVE_MOMENT" indexType="btree">
+            <column name="moment"/>
+        </index>
+    </table>
+
+    <table name="hryvinskyi_content_slider_use" resource="default" engine="innodb" charset="utf8mb4"
+           collation="utf8mb4_bin" comment="CMS pages and blocks that name a slider">
+        <column xsi:type="varchar" name="kind" length="16" nullable="false"
+                comment="page or block"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" identity="false" nullable="false"
+                comment="Page or block"/>
+        <column xsi:type="varchar" name="slider_code" length="64" nullable="false"
+                comment="Code its text names, of a slider that need not be there"/>
+        <column xsi:type="varchar" name="title" length="255" nullable="false"
+                comment="Title of the page or block"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="kind"/>
+            <column name="entity_id"/>
+            <column name="slider_code"/>
+        </constraint>
+        <index referenceId="HRYVINSKYI_CONTENT_SLIDER_USE_SLIDER_CODE" indexType="btree">
+            <column name="slider_code"/>
+        </index>
+    </table>
+</schema>
